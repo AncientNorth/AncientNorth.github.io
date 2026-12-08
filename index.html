@@ -35,7 +35,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-se
 </style>
 </head>
 <body>
-<header><h1>My Family Tree</h1><p>Names and dates</p></header>
+<header><h1>My Family Tree</h1><p>Names, dates, and documented occupation and social-status labels</p><p class="date">Research notes show labels located in sources so far; they do not imply that every person in the tree has been fully researched.</p></header>
 <nav aria-label="Family tree sections">
 <button type="button" data-section="whole" aria-selected="true">Whole Family Tree</button>
 <button type="button" data-section="father" aria-selected="false">Father's Tree</button>
@@ -473,6 +473,77 @@ const personFacts = [
   ["Raimond de Bernard","Separate possible historical lead; connection unproven","Occupation/social status not yet documented"],
   ["Raimond Bernardi","Alternate form of separate possible historical lead; connection unproven","Occupation/social status not yet documented"]
 ];
+
+/* Consolidated occupation and social-status findings added 2026-12-07.
+   These override earlier provisional descriptions for the same exact tree entry.
+   They record labels found to date; they do not imply that the entire tree is finished. */
+personFacts.push(
+  ["Marcin Kelski","Wolbórz household 159; wife Marianna Kelska and son Andrzej Kelski are listed in the household entry.","Occupation: rządca — estate steward / manager.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Stanisław Kelski (farmer, household 159)","Wolbórz household 159; Józefa is listed as wife and Adam, Marianna, Julianna and Michalina are listed with their parents.","Occupation: rolnik — farmer. Kept separate from the household 138 shoemaker entry.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Stanisław Kelski (shoemaker, household 138)","Wolbórz household 138; Agnieszka is listed as wife and Adam, Marianna, Julianna and Michalina are listed with their father.","Occupation: szewc — shoemaker. Kept separate from the household 159 farmer entry.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Agata Sącińska","Wolbórz household 138.","Occupation: gospodyni domowa — housekeeper / homemaker.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Andrzej Sąciński","Wolbórz household 138; also indexed as przy matce — with his mother.","Occupation: wyrobnik — laborer / casual worker.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Ignacy Sąciński","Wolbórz household 138; przy matce — with his mother.","Military-status label: powołany do wojska w 1884 — called up for military service in 1884. This does not establish a military career.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Zofia Wierzbicka","Wolbórz register entry.","Occupation: robotnica — female laborer.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Jan Strzewiński","Wolbórz register entry.","Occupation: rolnik — farmer.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Antonina Strzewińska","Wolbórz register entry.","Household-status label: przy mężu — with her husband.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Marianna Ponk","Wolbórz register entry.","Household-status label: przy matce — with her mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Józefa Kelska (household 159)","Wolbórz household 159; listed as wife of Stanisław Kelski.","Household-status label: przy mężu — with her husband.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Adam Kelski (household 159)","Wolbórz household 159.","Household-status labels: przy rodzicach / przy ojcu — with his parents / with his father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Marianna Kelska (household 159)","Wolbórz household 159.","Household-status labels: przy rodzicach / przy ojcu — with her parents / with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Kazimiera Kelska","Wolbórz household 159; death indexed 28 August 1882.","Household-status label: przy rodzicach — with her parents. Death-status notation: zmarła — deceased.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Julianna Kelska (household 159)","Wolbórz household 159.","Household-status labels: przy rodzicach / przy ojcu — with her parents / with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Michalina Kelska (household 159)","Wolbórz household 159.","Household-status labels: przy rodzicach / przy ojcu — with her parents / with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Władysław Kelski (with parents, household 159)","Wolbórz household 159.","Household-status label: przy rodzicach — with his parents.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Stanisław Kelski (with brother)","Separate Wolbórz household 159 city-register clue.","Household-status label: przy bracie — with his brother. Identity is not merged with the farmer or shoemaker entries.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Antonina Kielska (with sister)","Separate Wolbórz household 159 city-register clue.","Household-status label: przy siostrze — with her sister.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079531"],
+  ["Agnieszka Kelska (household 138)","Wolbórz household 138; listed as wife of Stanisław Kelski.","Household-status label: przy mężu — with her husband.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Adam Kelski (household 138)","Wolbórz household 138.","Household-status label: przy ojcu — with his father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Marianna Kelska (household 138)","Wolbórz household 138.","Household-status label: przy ojcu — with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Julianna Kelska (household 138)","Wolbórz household 138.","Household-status label: przy ojcu — with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Michalina Kelska (household 138)","Wolbórz household 138.","Household-status label: przy ojcu — with her father.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Antoni Kelski","Wolbórz household 138; indexed with his parents.","Household-status label: przy rodzicach — with his parents.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Grzegorz Kelski (household 138)","Wolbórz household 138; indexed with his parents.","Household-status label: przy rodzicach — with his parents.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Katarzyna Sącińska","Wolbórz household 138; separate indexed entries give more than one household description.","Household-status labels: przy matce — with her mother; and przy mężu — with her husband. Both source labels are retained.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Antonina Sącińska","Wolbórz household 138.","Household-status label: przy matce — with her mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Michalina Sącińska","Wolbórz household 138.","Household-status label: przy matce — with her mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Józef Sąciński","Wolbórz household 138.","Household-status label: przy matce — with his mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Stanisława Sącińska","Wolbórz household 138.","Household-status label: przy matce — with her mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Agnieszka Sącińska","Wolbórz household 138.","Household-status label: przy matce — with her mother.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Władysława Sącińska","Wolbórz household 138.","Household-status label: przy rodzicach — with her parents.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/25079532"],
+  ["Antoni Karśnicki","Historical genealogical entry identifies him as an officer in the Polish army; Jastrzębiec heraldic association is also recorded.","Occupation/status: oficer wojsko polskie — Polish army officer; heraldic status: Jastrzębiec coat of arms.",""],
+  ["Władysław Zdzisław Henryk Karśnicki","Historical genealogical entry; family heraldic affiliation recorded.","Heraldic status: Jastrzębiec coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Jadwiga Karśnicka","Historical genealogical entry; family heraldic affiliation recorded.","Heraldic status: Jastrzębiec coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Maria Karśnicka","Historical genealogical entry; family heraldic affiliation recorded.","Heraldic status: Jastrzębiec coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Włodzimierz Karśnicki","Historical genealogical entry; family heraldic affiliation recorded.","Heraldic status: Jastrzębiec coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Ignacy Parczewski","Historical genealogical entry for the 1809–1848 individual.","Heraldic status: Nałęcz coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Leokadia Kurnatowska","Historical genealogical entry.","Heraldic status: Łodzia coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Anna Teresa Parczewska","Historical genealogical entry.","Heraldic status: Nałęcz coat of arms. No individual occupation label located in the sources reviewed.",""],
+  ["Raimond de Bernard / Bernardi","Historical noble and legal-administrative record.","Labels: nobleman; doctor of law; maître rational (royal financial officer); judge of second appeals; royal counsellor; keeper of royal seals; knight.",""],
+  ["Jean Antoine Bernard d’Auterive","French/Louisiana historical genealogical entry.","Labels: capitaine réformé (reduced/retired captain); parrain (godfather) in a baptismal record.",""],
+  ["Genevieve “Jennie” Gonsoulin Ransonet","Community-connected family member; daughter of Joseph Husville Gonsoulin and Carrie Emelie Brown; wife of Julius Antoine Ransonet; mother.","Occupation: registered nurse; surgical/staff nurse for 20 years; public-health nurse for 22 years. Social/community labels: St. Joseph Altar Society member; Outstanding Citizen Award recipient.","https://www.genlookups.com/la/webbbs_config.pl/noframes/read/471"],
+  ["Cora Mitchell","Community-connected Loreauville resident; described as a devoted church member, helper to local families, and long-term caregiver/helper to Mrs. Adele, Jennie Ransonet, and Lillian Gonsoulin’s family.","Social/community labels: Our Lady of Victory Catholic Church member; named “Angel of Our Church” in May 2003; rosary participant; caregiver/household helper (obituary does not say whether paid).","https://www.friouxfunerals.com/obituaries/5992874"],
+  ["Rose Marie Johnson Vital","Wife of Otto Vital Sr.; mother and grandmother in the Vital family.","Social/religious labels: member of Our Lady of Victory Catholic Church and Ladies Altar Society. No occupation label stated in the obituary.",""],
+  ["Troy Nathan Collins","Husband, father of seven, son and brother; obituary identifies his employment with Doerle Food Services Inc.","Occupation: employee of Doerle Food Services Inc.; exact job title not stated.",""],
+  ["Jean Elizabeth Gonsoulin Toepfer","Daughter of Vernon M. Gonsoulin and Lillian Ransonet Gonsoulin; wife, mother, sister and family historian.","Occupation: registered nurse for 45 years; nephrology nurse; Education Director at Lafayette Kidney Center; published author. Additional interests/roles described: photographer, gardener, bird watcher.","https://www.friouxfunerals.com/obituaries/jean-toepfer"],
+  ["Julius “Buddy” Ransonet Jr.","Son of Genevieve “Jennie” Gonsoulin Ransonet and Julius Antoine Ransonet; local organizational/business figure.","Organizational role: Director of Loreauville Learners League, Inc. A local parish publication also lists him as a business owner.",""],
+  ["Carolyn Vital","Probable match to Carolyn Marie Vital, daughter of Otto Vital Sr. and Rose Marie Johnson Vital; the obituary's sibling and parent details align, but the name form differs from Carolyn Vital Joseph.","Education/status labels: bachelor's degree from Grambling State University; master's degree from Southern University; described as a cherished member of the New Iberia community. Identity match remains probable, not certain.",""],
+  ["Piast","Legendary founder/ancestor in the Piast origin tradition; husband of Rzepicha and father of Siemowit in the legend.","Traditional labels: kołodziej — wheelwright; oracz — ploughman. These are legendary/traditional descriptions, not independently verified employment.",""],
+  ["Rzepicha","Piast's wife and Siemowit's mother in the medieval Piast origin tradition.","Family/social role: wife/consort and mother in the legend. No separate occupation label located.",""],
+  ["Siemowit","Early Piast ruler in medieval tradition.","Social-status/title: duke of the Polans; semi-legendary ruler.",""],
+  ["Lestek","Early Piast ruler in medieval tradition; also rendered Leszek.","Social-status/title: duke of the Polans; semi-legendary ruler and warrior in later tradition.",""],
+  ["Siemomysł","Early Piast ruler in medieval tradition; also rendered Ziemomysł.","Social-status/title: duke of the Polans; dynastic ruler.",""],
+  ["Mieszko I","Historically documented ruler of the Polans and Poland.","Social-status/title: Duke of the Polans/Poland; first historically established Christian ruler of Poland; military and political leader.",""],
+  ["Bolesław I Chrobry","Son of Mieszko I; ruler of Poland.","Social-status/title: Duke of Poland and King of Poland; military and political ruler.",""],
+  ["Bezprym","Piast prince and ruler of Poland.","Social-status/title: Duke of Poland (1031–1032).",""],
+  ["Mieszko II Lambert","Piast ruler.","Social-status/title: King of Poland (1025–1031), later Duke of Poland.",""],
+  ["Otto","Piast dynastic prince; son of Bolesław I Chrobry.","Social-status/title: Piast prince; received Silesia as a territorial possession in 1032.",""],
+  ["Kazimierz I Odnowiciel","Piast ruler and restorer of Polish state structures.","Social-status/title: Duke of Poland.",""],
+  ["Bolesław II Śmiały","Piast ruler.","Social-status/title: Duke and King of Poland; military and political ruler.",""],
+  ["Władysław I Herman","Piast ruler and patron of religious foundations.","Social-status/title: Duke of Poland; church patron/founder.",""],
+  ["Bolesław III Krzywousty","Piast ruler and military leader.","Social-status/title: Duke of Poland; military ruler; issued succession/governance provisions in his testament.",""]
+);
+
 const factMap = new Map(personFacts);
 const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
 document.querySelectorAll('main li').forEach(li=>{
