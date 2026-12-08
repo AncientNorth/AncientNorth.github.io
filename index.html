@@ -536,10 +536,21 @@ personFacts.push(
 
 const factMap = new Map(personFacts);
 const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
+const isNameCharacter = character => Boolean(character) && /[\\p{L}\\p{N}]/u.test(character);
+const hasWholeName = (text,name) => {
+  let start=text.indexOf(name);
+  while(start!==-1){
+    const before=Array.from(text.slice(0,start)).pop() || '';
+    const after=Array.from(text.slice(start+name.length))[0] || '';
+    if(!isNameCharacter(before) && !isNameCharacter(after)) return true;
+    start=text.indexOf(name,start+1);
+  }
+  return false;
+};
 document.querySelectorAll('main li').forEach(li=>{
   if(li.querySelector('.person-details')) return;
   const sourceText=li.textContent;
-  const candidates=factNames.filter(name=>sourceText.includes(name));
+  const candidates=factNames.filter(name=>hasWholeName(sourceText,name));
   // Suppress shorter aliases/surname-only facts when a longer full name is present.
   // Example: do not attach the historical Piast-prince 'Otto' facts to 'Otto Vital Sr.'.
   const found=candidates.filter(name=>!candidates.some(other=>
