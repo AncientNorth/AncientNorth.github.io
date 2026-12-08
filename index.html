@@ -27,6 +27,11 @@ li:before{content:"";position:absolute;left:-16px;top:17px;width:12px;border-top
 .group{margin-bottom:18px}
 footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-serif}
 @media(max-width:480px){nav{justify-content:stretch}nav button{flex:1;padding:10px 7px;font-size:12px}section{padding:17px}}
+
+.person-details{margin:5px 0 3px 0;padding:7px 10px;border-left:2px solid #d8e0e3;background:#f8faf9;color:#56646a;font:12px/1.45 Arial,sans-serif}
+.person-detail{display:grid;gap:1px;margin:0 0 6px}
+.person-detail:last-child{margin-bottom:0}
+.person-detail strong{color:#314e5b;font-size:12px}
 </style>
 </head>
 <body>
@@ -227,6 +232,122 @@ buttons.forEach(button=>button.addEventListener('click',()=>{
  buttons.forEach(item=>item.setAttribute('aria-selected',String(item===button)));
  window.scrollTo({top:0,behavior:'smooth'});
 }));
+
+/* Individual family roles and historical occupations. Unknown means no reliable record has been established yet. */
+const personFacts = [
+  ["Me","Self / starting person in this tree","Not applicable"],
+  ["Alexus Mitchell","Mother","Not yet documented"],
+  ["Kazimierz Kiełski","Father","Not yet documented"],
+  ["Virginia Mary Mitchell","Maternal grandmother","Not yet documented"],
+  ["Stanley Mitchell","Maternal great-grandfather (reported father of Virginia Mary Mitchell)","Not yet documented"],
+  ["Josephine Jones Mitchell","Maternal great-grandmother (reported mother of Virginia Mary Mitchell)","Not yet documented"],
+  ["Cora Mitchell","Maternal great-aunt; half-sister of Virginia Mary Mitchell (reported)","Not yet documented"],
+  ["Stanley Joseph Duke Mitchell","Maternal great-grandfather; father of Cora Mitchell (reported)","Not yet documented"],
+  ["Rose Vital Mitchell","Maternal great-grandmother; mother of Cora Mitchell (reported)","Not yet documented"],
+  ["Josephine Mitchell","Maternal branch; reported mother of Chrystalie Antoine Benoit and several listed siblings","Not yet documented"],
+  ["Calvin Antoine","Maternal branch; reported father of Chrystalie Antoine Benoit","Not yet documented"],
+  ["Chrystalie Antoine Benoit","Maternal relative; reported daughter of Josephine Mitchell and Calvin Antoine","Not yet documented"],
+  ["Virginia Thompson","Maternal relative; reported child of Josephine Mitchell; half-sibling link to Cora reported","Not yet documented"],
+  ["Carolyn Wysner","Maternal relative; reported child of Josephine Mitchell; half-sibling link to Cora reported","Not yet documented"],
+  ["Sally Lavine","Maternal relative; reported child of Josephine Mitchell; half-sibling link to Cora reported","Not yet documented"],
+  ["Sally Levine","Maternal relative; alternate spelling of Sally Lavine; reported child of Josephine Mitchell","Not yet documented"],
+  ["Paul Mitchell","Maternal relative; reported child of Josephine Mitchell","Not yet documented"],
+  ["Thomas Mitchell","Maternal relative; reported child of Josephine Mitchell","Not yet documented"],
+  ["Gilbert Mitchell","Maternal relative; reported child of Josephine Mitchell","Not yet documented"],
+  ["Lou Ann Noel","Maternal relative; reported child of Josephine Mitchell","Not yet documented"],
+  ["Stanley Mitchell Jr.","Maternal relative; reported child of Josephine Mitchell","Not yet documented"],
+  ["Odile M. Archangel","Reported full sibling of Cora Mitchell","Not yet documented"],
+  ["Alice M. McGlorie","Reported full sibling of Cora Mitchell; also listed as Alice Davis","Not yet documented"],
+  ["Alice McGlorie","Reported full sibling of Cora Mitchell; also listed as Alice Davis","Not yet documented"],
+  ["Edith M. Davis","Reported full sibling of Cora Mitchell","Not yet documented"],
+  ["Edith Davis","Reported full sibling of Cora Mitchell","Not yet documented"],
+  ["Theresa Antoine","Reported full sibling of Cora Mitchell; exact identity/link needs confirmation","Not yet documented"],
+  ["Rose Marie Johnson Vital","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Gabriel Johnson","Maternal branch relative; listed with Anne Anthony Johnson; exact relationship not established","Not yet documented"],
+  ["Anne Anthony Johnson","Maternal branch relative; listed with Gabriel Johnson; exact relationship not established","Not yet documented"],
+  ["Otto Vital Sr.","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Otto Vital Jr.","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["John A. Vital","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Mary Vital","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Carolyn Vital","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Wanda Vital","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Mark Steven Vital Sr.","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Troy Nathan Collins","Maternal branch relative; exact generation not established","Not yet documented"],
+  ["Joseph Vital Sr.","Maternal branch relative; listed with Virginia Ann Collins; exact relationship not established","Not yet documented"],
+  ["Virginia Ann Collins","Maternal branch relative; listed with Joseph Vital Sr.; exact relationship not established","Not yet documented"],
+  ["Anthony Vital","Maternal branch relative; listed with Edith Vital; exact relationship not established","Not yet documented"],
+  ["Edith Vital","Maternal branch relative; listed with Anthony Vital; exact relationship not established","Not yet documented"],
+  ["Joseph Collins Sr.","Maternal branch relative; listed with Ethel Decuir; exact relationship not established","Not yet documented"],
+  ["Ethel Decuir","Maternal branch relative; listed with Joseph Collins Sr.; exact relationship not established","Not yet documented"],
+  ["Antoinette Vital","Maternal ancestor in the Vital line; exact generation not established","Not yet documented"],
+  ["George Willis","Maternal ancestor/relative in the Willis line; exact generation not established","Not yet documented"],
+  ["Joseph Victal","Maternal branch relative; listed with Henrietta George; exact relationship not established","Not yet documented"],
+  ["Henrietta George","Maternal branch relative; listed with Joseph Victal; exact relationship not established","Not yet documented"],
+  ["Doucet","Maternal surname/branch; individual identity not established","Not yet documented"],
+  ["Broussard","Maternal surname/branch; individual identity not established","Not yet documented"],
+  ["Pierre","Maternal surname/branch; individual identity not established","Not yet documented"],
+  ["Johnson","Maternal surname/branch; individual identity not established","Not yet documented"],
+  ["Willis","Maternal surname/branch; individual identity not established","Not yet documented"],
+  ["Piast","Legendary founder of the Piast dynasty; traditional figure, not a verified bloodline connection","Traditionally described as a ploughman or wheelwright; legendary social status"],
+  ["Rzepicha","Legendary consort of Piast in the Piast origin tradition","Occupation/status not reliably known; legendary figure"],
+  ["Siemowit","Traditional/legendary early Piast duke; proposed son of Piast and Rzepicha","Duke / ruler in later tradition"],
+  ["Lestek","Traditional/legendary early Piast duke; proposed son of Siemowit","Duke / ruler in later tradition"],
+  ["Leszek","Variant name for Lestek in traditional accounts","Duke / ruler in later tradition"],
+  ["Siemomysł","Traditional early Piast duke; father of Mieszko I in historical tradition","Duke / ruler"],
+  ["Ziemomysł","Variant spelling of Siemomysł","Duke / ruler"],
+  ["Mieszko I","Duke of the Polans / Poland; first historically attested Christian ruler of Poland","Ruling prince; military and political leader"],
+  ["Bolesław I Chrobry","Duke, then first crowned King of Poland; son of Mieszko I","King / monarch; military and political ruler"],
+  ["Bezprym","Piast prince and Duke of Poland (1031–1032)","Duke / monarch"],
+  ["Mieszko II Lambert","King of Poland (1025–1031); later duke","King / duke"],
+  ["Otto","Piast prince; son of Bolesław I Chrobry","Dynastic prince; no separate occupation established"],
+  ["Kazimierz I Odnowiciel","Duke of Poland; restored Piast rule","Duke / monarch"],
+  ["Bolesław II Śmiały","Duke and King of Poland","King / monarch"],
+  ["Władysław I Herman","Duke of Poland","Duke / monarch"],
+  ["Bolesław III Krzywousty","Duke of Poland","Duke / monarch"],
+  ["Popiel","Legendary ruler in Polish origin tradition; historicity unverified","Legendary ruler; occupation/status beyond rulership unknown"],
+  ["Chościsko","Legendary figure in Piast origin tradition; identity and relationships uncertain","Occupation/social status not reliably established"],
+  ["Amédée the Elder","Proposed early medieval Savoy/Belley noble connection; not linked to this family by proof","Possible count/noble; exact identity and title require source verification"],
+  ["Humbert the Elder","Proposed early medieval noble connection; not linked to this family by proof","Possible noble; exact identity/title and dates require verification"],
+  ["Amédée, Count of Belley","Proposed noble connection; relationship to this family unproven","Count / regional noble (provisional identification)"],
+  ["Humbert, Count","Proposed noble connection; relationship to this family unproven","Count / regional noble (provisional identification)"],
+  ["Jacques Bernard d’Auterive","Unconfirmed French/Louisiana branch lead; exact relationship not established","Occupation/social status not yet documented"],
+  ["Marie Jeanne Saint Laurent","Unconfirmed French/Louisiana branch lead; exact relationship not established","Occupation/social status not yet documented"],
+  ["Jean Antoine Bernard d’Auterive","Unconfirmed French/Louisiana branch lead; exact relationship not established","Occupation/social status not yet documented"],
+  ["Joseph Philippe Bernard d’Auterive","Unconfirmed French/Louisiana branch lead; exact relationship not established","Occupation/social status not yet documented"],
+  ["Clair Bernard Dubuclet d’Auterive","Unconfirmed French/Louisiana branch lead; exact relationship not established","Occupation/social status not yet documented"],
+  ["Raimond de Bernard","Separate possible historical lead; connection unproven","Occupation/social status not yet documented"],
+  ["Raimond Bernardi","Alternate form of separate possible historical lead; connection unproven","Occupation/social status not yet documented"]
+];
+const factMap = new Map(personFacts);
+const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
+document.querySelectorAll('main li').forEach(li=>{
+  if(li.querySelector('.person-details')) return;
+  const sourceText=li.textContent;
+  const found=factNames.filter(name=>sourceText.includes(name));
+  const panel=document.createElement('div');
+  panel.className='person-details';
+  if(found.length){
+    found.forEach(name=>{
+      const [role,status]=factMap.get(name);
+      const item=document.createElement('div');
+      item.className='person-detail';
+      const strong=document.createElement('strong');
+      strong.textContent=name;
+      const roleLine=document.createElement('span');
+      roleLine.textContent='Family role: '+role;
+      const workLine=document.createElement('span');
+      workLine.textContent='Occupation / social status: '+status;
+      item.append(strong,roleLine,workLine);
+      panel.append(item);
+    });
+  } else {
+    const item=document.createElement('div');
+    item.className='person-detail';
+    item.textContent='Family role: individual relationship not yet established. Occupation / social status: not yet documented.';
+    panel.append(item);
+  }
+  li.append(panel);
+});
 </script>
 </body>
 </html>
