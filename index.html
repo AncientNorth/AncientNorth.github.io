@@ -49,6 +49,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-se
 <li>Alexus Mitchell</li>
 <li>Kazimierz Kiełski</li>
 </ul></div>
+<p class="date"><strong>Name-spelling note:</strong> Kiełski is the current family spelling used for the user’s father. Historical records also appear under spellings such as Kielski, Kelski and Kiela. These source spellings are preserved as recorded; they are research variants, not proof that every similarly named person is the same individual.</p>
 <h3>Father's family</h3>
 <ul>
 <li>Józef Kielski &amp; Rozalia Głąb</li>
@@ -172,22 +173,11 @@ footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-se
 <li>Joseph Victal &amp; Henrietta George</li>
 <li>Doucet; Broussard; Pierre; Johnson; Willis</li>
 </ul>
-<h3>French / Louisiana possible connections — unconfirmed</h3>
-<ul>
-<li>Jacques Bernard d’Auterive <span class="date">(dates not established)</span></li>
-<li>Marie Jeanne Saint Laurent <span class="date">(dates not established)</span></li>
-<li>Jean Antoine Bernard d’Auterive <span class="date">(dates not established)</span></li>
-<li>Joseph Philippe Bernard d’Auterive <span class="date">(dates not established)</span></li>
-<li>Clair Bernard Dubuclet d’Auterive <span class="date">(dates not established)</span></li>
-<li>Amédée the Elder <span class="date">(c. 926; proposed connection)</span></li>
-<li>Humbert the Elder <span class="date">(c. 943–980; proposed connection)</span></li>
-<li>Amédée, Count of Belley <span class="date">(c. 977; proposed connection)</span></li>
-<li>Humbert, Count <span class="date">(c. 977; proposed connection)</span></li>
-<li>Raimond de Bernard / Bernardi <span class="date">(1391; separate possible lead)</span></li>
-</ul>
+
 </section>
 <section id="father" hidden>
 <h2>Father's Family Tree</h2>
+<p class="date"><strong>Name-spelling note:</strong> Kiełski is the current family spelling. Kielski, Kelski and Kiela are retained where historical records use those forms; they are not automatically merged into one identity.</p>
 <ul>
 <li>Józef Kielski &amp; Rozalia Głąb</li>
 <li>Filip Kielski &amp; Anna Kwiatkowska</li>
@@ -549,7 +539,12 @@ const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
 document.querySelectorAll('main li').forEach(li=>{
   if(li.querySelector('.person-details')) return;
   const sourceText=li.textContent;
-  const found=factNames.filter(name=>sourceText.includes(name));
+  const candidates=factNames.filter(name=>sourceText.includes(name));
+  // Suppress shorter aliases/surname-only facts when a longer full name is present.
+  // Example: do not attach the historical Piast-prince 'Otto' facts to 'Otto Vital Sr.'.
+  const found=candidates.filter(name=>!candidates.some(other=>
+    other.length>name.length && other.toLocaleLowerCase().includes(name.toLocaleLowerCase())
+  ));
   const panel=document.createElement('div');
   panel.className='person-details';
   if(found.length){
