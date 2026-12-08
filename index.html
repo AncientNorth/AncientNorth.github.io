@@ -1,99 +1,157 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The family tree, organized from the living descendant into the paternal and maternal branches.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Family names and dates, organized into three family tree sections.">
 <title>My Family Tree</title>
 <style>
-:root{--ink:#26343a;--muted:#68767a;--paper:#f5f3ed;--card:#fffefa;--line:#dedbd1;--gold:#a77a3e;--navy:#203139}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,serif}
-.wrap{max-width:980px;margin:auto;padding:0 22px}header{background:var(--navy);color:#fff;padding:52px 0 40px;border-bottom:4px solid var(--gold)}
-.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e0bf84}
-h1{font-size:clamp(38px,7vw,62px);line-height:1.05;margin:12px 0}header p{max-width:700px;color:#d8e0df;font-size:18px}
-nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:2}nav .wrap{display:flex;gap:10px;justify-content:space-between;overflow:auto;padding-top:12px;padding-bottom:12px}
-nav a{white-space:nowrap;text-decoration:none;font:700 12px Arial,sans-serif;color:var(--navy);padding:8px 12px;border-radius:7px}nav a:hover{background:#eee8dc}
-main{padding:28px 0 70px}.section{padding:28px 0 42px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
-h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:5px 0 12px}.intro{font-size:18px;max-width:820px;color:#47565b}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px}
-.card h3{font-size:20px;margin:0 0 7px}.card p{margin:7px 0}.tree{border-left:2px solid var(--gold);margin:22px 0 0 10px;padding-left:20px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px 17px;margin:0 0 13px;position:relative}
-.person:before{content:"";position:absolute;left:-22px;top:24px;width:12px;height:2px;background:var(--gold)}
-.person h3{margin:0 0 5px;font-size:19px}.person p{margin:4px 0}
-.note{background:#eee9df;border-left:4px solid var(--gold);padding:14px 17px;margin:18px 0;border-radius:0 7px 7px 0}
-.tag{display:inline-block;background:#e8eee8;color:#365b3c;border-radius:20px;padding:2px 8px;font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 7px}
-.tag.lead{background:#f3eadc;color:#805c27}.tag.unverified{background:#f2e3e0;color:#88473f}
-footer{background:var(--navy);color:#d9e1df;padding:25px 0;font:13px Arial,sans-serif}
-a{color:#315f76}@media(max-width:600px){nav .wrap{justify-content:flex-start}}
+:root{color-scheme:light;--ink:#202b31;--muted:#68757b;--paper:#f7f7f5;--card:#fff;--line:#e1e4e5;--accent:#314e5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{padding:34px 18px 20px;text-align:center}
+h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);padding:11px 15px;font:600 14px Arial,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:#fff}
+main{max-width:850px;margin:24px auto;padding:0 18px 50px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
+section[hidden]{display:none}
+h2{font-size:26px;margin:0 0 18px}
+h3{font-size:18px;margin:22px 0 8px;color:var(--accent)}
+ul{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid #d7dfe2}
+li{padding:5px 0 5px 13px;position:relative}
+li:before{content:"";position:absolute;left:-16px;top:17px;width:12px;border-top:1px solid #aab8be}
+.date{color:var(--muted);font-size:.94em}
+.group{margin-bottom:18px}
+footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-serif}
+@media(max-width:480px){nav{justify-content:stretch}nav button{flex:1;padding:10px 7px;font-size:12px}section{padding:17px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">A family history project</div><h1>My Family Tree</h1><p>One clear family tree, organized into three parts: the complete tree beginning with me, my father's family, and my mother's family.</p><p class="muted" style="color:#c3cfce;font:12px Arial,sans-serif">Public edition · living relatives' identifying details are protected</p></div></header>
-<nav><div class="wrap"><a href="#whole-tree">1 · WHOLE FAMILY TREE</a><a href="#father">2 · FATHER'S TREE</a><a href="#mother">3 · MOTHER'S TREE</a></div></nav>
-<main class="wrap">
-<section id="whole-tree" class="section">
-<div class="eyebrow">Section 1</div><h2>My whole family tree</h2>
-<p class="intro">The tree starts with me and branches through both of my biological parents. Select either parent section below to explore that side of the family.</p>
-<div class="tree">
-<div class="person"><span class="tag">Starting point</span><h3>Me · living descendant</h3><p>My name and personal details are kept private on this public website.</p></div>
-<div class="grid">
-<article class="card"><span class="tag">Biological parent</span><h3>Mother · Alexus Mitchell</h3><p>My maternal family is organized in Section 3.</p><p><a href="#mother">Explore my mother's family →</a></p></article>
-<article class="card"><span class="tag">Biological parent</span><h3>Father · Kazimierz Kiełski</h3><p>My paternal family is organized in Section 2.</p><p><a href="#father">Explore my father's family →</a></p></article>
-</div></div>
-<div class="note"><strong>How to read this tree:</strong> Names and connections marked as research leads or unverified are not confirmed ancestors. Shared surnames, locations or household records alone do not prove a family relationship. My parents were not married; no marriage record is needed to show their parentage.</div>
+<header><h1>My Family Tree</h1><p>Names and dates</p></header>
+<nav aria-label="Family tree sections">
+<button type="button" data-section="whole" aria-selected="true">Whole Family Tree</button>
+<button type="button" data-section="father" aria-selected="false">Father's Tree</button>
+<button type="button" data-section="mother" aria-selected="false">Mother's Tree</button>
+</nav>
+<main>
+<section id="whole">
+<h2>My Whole Family Tree</h2>
+<div class="group"><ul>
+<li>Me</li>
+<li>Alexus Mitchell</li>
+<li>Kazimierz Kiełski</li>
+</ul></div>
+<h3>Father's family</h3>
+<ul>
+<li>Józef Kielski &amp; Rozalia Głąb</li>
+<li>Filip Kielski &amp; Anna Kwiatkowska</li>
+<li>Mikołaj Kielski <span class="date">(reported 1847)</span> &amp; Katarzyna Sońta / Sącińska</li>
+<li>Stanisław Kielski / Kiela &amp; Józefa Rubert</li>
+<li>Adam Kielski <span class="date">(reported 1860 or 7 Dec 1875)</span> &amp; Emilia Ludwika Aniela Krawczyńska</li>
+<li>Wacław Kielski &amp; Helena Antonina Karśnicka <span class="date">(reported marriage 11 Feb 1928)</span></li>
+<li>Jeremiasz Kielski <span class="date">(15 Jun 1939 – 13 Feb 1940)</span></li>
+<li>Antoni Karśnicki &amp; Filipina Joanna Dorota Dehnel</li>
+<li>Władysław Zdzisław Henryk Karśnicki &amp; Anna Teresa Parczewska</li>
+<li>Ignacy Parczewski &amp; Leokadia Kurnatowska</li>
+<li>Ludomir Leszczyński &amp; Bronisława Poniecka</li>
+<li>Karolina Wanda Leszczyńska</li>
+<li>Jadwiga Karśnicka; Maria Karśnicka; Włodzimierz Karśnicki</li>
+<li>Henryk Karol Kossakowski; Adam Szymanderski; Łucja Domańska</li>
+<li>Marcin Kelski &amp; Marianna</li>
+<li>Andrzej Kielski; Stanisław Kielski; Władysław Kielski; Adam Kielski</li>
+<li>Marianna Kielska; Józefa Kielska; Kazimiera Kielska; Julianna Kielska; Michalina Kielska</li>
+<li>Antoni Kielski; Antonina Kielska; Zofia Wierzbicka; Jan Strzewiński; Antonina Strzewińska; Marianna Ponk</li>
+<li>Mikołaj Zianiewicz <span class="date">(1805)</span>; Katarzyna Zianiewicz <span class="date">(1809)</span>; Józefa Zianiewicz <span class="date">(1828)</span>; Marcin Zianiewicz <span class="date">(1832)</span>; Stanisław Zianiewicz <span class="date">(1845)</span>; Antonina Zianiewicz <span class="date">(1849)</span></li>
+<li>Marianna Kielska <span class="date">(1835)</span>; Stanisław Kielski <span class="date">(1845)</span>; Antonina Kielska <span class="date">(1849)</span>; Andrzej Kielski <span class="date">(1856)</span>; Antonina Kielska <span class="date">(1860)</span>; Agnieszka Kielska <span class="date">(1863)</span></li>
+<li>Antoni Kielski &amp; Salomea Kielska</li>
+<li>Józefa Kielska <span class="date">(1834)</span>; Aniela Kielska <span class="date">(1841)</span>; Walenty Kielski <span class="date">(1843)</span>; Marianna Kielska <span class="date">(1848)</span>; Julianna Kielska <span class="date">(1850)</span></li>
+<li>Zygmunt Sońta <span class="date">(baptized 2 May 1755)</span>; Jan Nepomucen Sonciński <span class="date">(baptized 11 May 1755)</span></li>
+<li>Andrzej Sońta; Regina; Andrzej Sonciński; Helena</li>
+<li>Filip Grabowski &amp; Agnieszka Sońta <span class="date">(1756)</span></li>
+<li>Piotr Kowalczyk &amp; Agnieszka Miazga <span class="date">(1755)</span></li>
+<li>Helena Soncińska; Miazga family; Kruz family; Baran family</li>
+</ul>
+<h3>Mother's family</h3>
+<ul>
+<li>Stanley Joseph Duke Mitchell &amp; Rose Vital Mitchell</li>
+<li>Cora Mitchell <span class="date">(1925–2006)</span></li>
+<li>Josephine Mitchell &amp; Calvin Antoine <span class="date">(2 Jan 1908 – 1 Mar 1976)</span></li>
+<li>Chrystalie Antoine Benoit</li>
+<li>Paul Mitchell; Thomas Mitchell; Gilbert Mitchell; Sally Lavine; Virginia Thompson; Lou Ann Noel; Carolyn Wysner; Stanley Mitchell Jr.</li>
+<li>Rose Marie Johnson Vital <span class="date">(died 21 Oct 1997)</span></li>
+<li>Gabriel Johnson &amp; Anne Anthony Johnson</li>
+<li>Otto Vital Sr.; Otto Vital Jr.; John A. Vital; Mary Vital; Carolyn Vital; Wanda Vital; Mark Steven Vital Sr.</li>
+<li>Troy Nathan Collins <span class="date">(died 1999)</span></li>
+<li>Joseph Vital Sr. &amp; Virginia Ann Collins</li>
+<li>Anthony Vital &amp; Edith Vital; Joseph Collins Sr. &amp; Ethel Decuir</li>
+<li>Antoinette Vital <span class="date">(1879–1979)</span> &amp; George Willis <span class="date">(1871–1936)</span></li>
+<li>Joseph Victal &amp; Henrietta George</li>
+<li>Doucet; Broussard; Pierre; Johnson; Willis</li>
+</ul>
 </section>
-
-<section id="father" class="section">
-<div class="eyebrow">Section 2</div><h2>My father's family tree</h2>
-<p class="intro">Kazimierz Kiełski · Polish family research focused on the Kiełski/Kielski name and the Łódź–Wolbórz area.</p>
-<h3>Polish family line</h3>
-<div class="tree">
-<div class="person"><span class="tag unverified">Earlier generation · needs records</span><h3>Józef Kielski & Rozalia Głąb</h3><p>Named in the current family reconstruction. Their exact link to the next generation needs original records.</p></div>
-<div class="person"><span class="tag unverified">Needs parent-child confirmation</span><h3>Filip Kielski & Anna Kwiatkowska</h3><p>Placed in the reconstructed line; the link to Mikołaj needs documentary confirmation.</p></div>
-<div class="person"><span class="tag lead">Research anchor · Wolbórz</span><h3>Mikołaj Kielski (reported born 1847) & Katarzyna Sońta / Sącińska</h3><p>Keep both surname spellings until the original records are checked. Do not merge her with other Sońta entries based on surname alone.</p></div>
-<div class="person"><span class="tag unverified">Surname variant to check</span><h3>Stanisław Kielski / Kiela & Józefa Rubert</h3><p>Both Kielski and Kiela are retained as search variants pending inspection of original documents.</p></div>
-<div class="person"><span class="tag unverified">Conflicting birth dates</span><h3>Adam Kielski & Emilia Ludwika Aniela Krawczyńska</h3><p>Adam's birth has been reported as 7 December 1875 and, elsewhere, approximately 1860. The discrepancy remains unresolved.</p></div>
-<div class="person"><span class="tag unverified">Reported marriage</span><h3>Wacław Kielski & Helena Antonina Karśnicka</h3><p>Marriage reported on 11 February 1928 in Łódź. Original marriage documentation should be used to verify the family link.</p></div>
-<div class="person"><span class="tag lead">Family-history entry</span><h3>Jeremiasz Kielski</h3><p>Reported birth 15 June 1939 and death 13 February 1940.</p></div>
-</div>
-<h3>Karśnicki and related family names</h3>
-<div class="grid">
-<article class="card"><span class="tag unverified">Reported collateral branch</span><h3>Antoni Karśnicki & Filipina Joanna Dorota Dehnel</h3><p>Earlier Karśnicki couple in the working research.</p></article>
-<article class="card"><span class="tag unverified">Reported family links</span><h3>Władysław Zdzisław Henryk Karśnicki & Anna Teresa Parczewska</h3><p>Anna's reported parents are Ignacy Parczewski & Leokadia Kurnatowska.</p></article>
-<article class="card"><span class="tag unverified">Reported family links</span><h3>Ludomir Leszczyński & Bronisława Poniecka</h3><p>Reported parents of Karolina Wanda Leszczyńska, who is reported as the wife of Antoni Karśnicki.</p></article>
-<article class="card"><span class="tag unverified">Reported connection</span><h3>Antoni Karśnicki & Karolina Wanda Leszczyńska</h3><p>Reported parents of Helena Antonina Karśnicka.</p></article>
-<article class="card"><span class="tag lead">Related names</span><h3>Jadwiga, Maria & Włodzimierz Karśnicki</h3><p>Reported spouses: Henryk Karol Kossakowski, Adam Szymanderski and Łucja Domańska respectively.</p></article>
-</div>
-<h3>Wolbórz household and parish research</h3>
-<p class="muted">These are people found in associated household or parish research. Their exact relationships to the direct Kiełski line have not yet been established.</p>
-<div class="grid">
-<article class="card"><span class="tag lead">Household 159</span><h3>Marcin Kelski & Marianna</h3><p>Associated names include Andrzej, Stanisław, Władysław, Adam, Marianna, Józefa, Kazimiera, Julianna, Michalina, Antoni and Antonina; also Zofia Wierzbicka, Jan and Antonina Strzewiński, and Marianna Ponk. Roles and relationships need the register checked.</p></article>
-<article class="card"><span class="tag lead">Household 160</span><h3>Kielski and Zianiewicz household</h3><p>Mikołaj (1805), Katarzyna (1809), Józefa (1828), Marcin (1832), Stanisław (1845), Antonina (1849); also Ludwik, Józefa, Marianna, Józef and Julian Zianiewicz.</p></article>
-<article class="card"><span class="tag lead">Household 171</span><h3>Kielski household cluster</h3><p>Marianna (1835), Stanisław (1845), Antonina (1849), Andrzej (1856), Antonina (1860) and Agnieszka (1863).</p></article>
-<article class="card"><span class="tag lead">Household 64</span><h3>Antoni Kielski & Salomea Kielska</h3><p>Associated names: Józefa (1834), Aniela (1841), Walenty (1843), Marianna (1848) and Julianna (1850).</p></article>
-<article class="card"><span class="tag lead">Parish record leads</span><h3>Sońta and Sonciński</h3><p>Zygmunt Sońta (baptized 2 May 1755; reported parents Andrzej and Regina); Jan Nepomucen Sonciński (baptized 11 May 1755; reported parents Andrzej and Helena); and other later Sońta/Sonciński entries. No direct link to Katarzyna is assumed.</p></article>
-<article class="card"><span class="tag lead">Parish and community links</span><h3>Miazga, Kruz & Baran</h3><p>Records include Filip Grabowski & Agnieszka Sońta (marriage indexed 1756), Piotr Kowalczyk & Agnieszka Miazga (1755), and Helena Soncińska as a reported godparent to children in Miazga, Kruz and Baran families. These are community links, not proof of blood relationship.</p></article>
-</div>
+<section id="father" hidden>
+<h2>Father's Family Tree</h2>
+<ul>
+<li>Józef Kielski &amp; Rozalia Głąb</li>
+<li>Filip Kielski &amp; Anna Kwiatkowska</li>
+<li>Mikołaj Kielski <span class="date">(reported 1847)</span> &amp; Katarzyna Sońta / Sącińska</li>
+<li>Stanisław Kielski / Kiela &amp; Józefa Rubert</li>
+<li>Adam Kielski <span class="date">(reported 1860 or 7 Dec 1875)</span> &amp; Emilia Ludwika Aniela Krawczyńska</li>
+<li>Wacław Kielski &amp; Helena Antonina Karśnicka <span class="date">(reported marriage 11 Feb 1928)</span></li>
+<li>Jeremiasz Kielski <span class="date">(15 Jun 1939 – 13 Feb 1940)</span></li>
+<li>Antoni Karśnicki &amp; Filipina Joanna Dorota Dehnel</li>
+<li>Władysław Zdzisław Henryk Karśnicki &amp; Anna Teresa Parczewska</li>
+<li>Ignacy Parczewski &amp; Leokadia Kurnatowska</li>
+<li>Ludomir Leszczyński &amp; Bronisława Poniecka</li>
+<li>Karolina Wanda Leszczyńska</li>
+<li>Jadwiga Karśnicka; Maria Karśnicka; Włodzimierz Karśnicki</li>
+<li>Henryk Karol Kossakowski; Adam Szymanderski; Łucja Domańska</li>
+<li>Marcin Kelski &amp; Marianna</li>
+<li>Andrzej Kielski; Stanisław Kielski; Władysław Kielski; Adam Kielski; Marianna Kielska; Józefa Kielska; Kazimiera Kielska; Julianna Kielska; Michalina Kielska; Antoni Kielski; Antonina Kielska</li>
+<li>Zofia Wierzbicka; Jan Strzewiński; Antonina Strzewińska; Marianna Ponk</li>
+<li>Mikołaj Zianiewicz <span class="date">(1805)</span>; Katarzyna Zianiewicz <span class="date">(1809)</span>; Józefa Zianiewicz <span class="date">(1828)</span>; Marcin Zianiewicz <span class="date">(1832)</span>; Stanisław Zianiewicz <span class="date">(1845)</span>; Antonina Zianiewicz <span class="date">(1849)</span></li>
+<li>Marianna Kielska <span class="date">(1835)</span>; Stanisław Kielski <span class="date">(1845)</span>; Antonina Kielska <span class="date">(1849)</span>; Andrzej Kielski <span class="date">(1856)</span>; Antonina Kielska <span class="date">(1860)</span>; Agnieszka Kielska <span class="date">(1863)</span></li>
+<li>Antoni Kielski &amp; Salomea Kielska</li>
+<li>Józefa Kielska <span class="date">(1834)</span>; Aniela Kielska <span class="date">(1841)</span>; Walenty Kielski <span class="date">(1843)</span>; Marianna Kielska <span class="date">(1848)</span>; Julianna Kielska <span class="date">(1850)</span></li>
+<li>Zygmunt Sońta <span class="date">(baptized 2 May 1755)</span>; Jan Nepomucen Sonciński <span class="date">(baptized 11 May 1755)</span></li>
+<li>Andrzej Sońta; Regina; Andrzej Sonciński; Helena</li>
+<li>Filip Grabowski &amp; Agnieszka Sońta <span class="date">(1756)</span>; Piotr Kowalczyk &amp; Agnieszka Miazga <span class="date">(1755)</span>; Helena Soncińska; Miazga; Kruz; Baran</li>
+</ul>
 </section>
-
-<section id="mother" class="section">
-<div class="eyebrow">Section 3</div><h2>My mother's family tree</h2>
-<p class="intro">Alexus Mitchell · maternal research includes the Mitchell, Antoine, Vital, Johnson and connected Louisiana family branches.</p>
-<h3>Mitchell and Antoine family</h3>
-<div class="grid">
-<article class="card"><span class="tag unverified">Reported parentage</span><h3>Stanley Joseph Duke Mitchell & Rose Vital Mitchell</h3><p>Reported parents of Cora Mitchell (1925–2006). Rose's Vital ancestry is a separate branch to verify through records.</p></article>
-<article class="card"><span class="tag lead">Step-family connection</span><h3>Josephine Mitchell & Calvin Antoine</h3><p>Josephine is identified as Cora's stepmother, not her biological mother. Calvin Antoine is reported born 2 January 1908 and died 1 March 1976.</p></article>
-<article class="card"><span class="tag lead">Obituary / sibling network</span><h3>Chrystalie Antoine Benoit</h3><p>Reported siblings or associated family names include Paul Mitchell, Thomas Mitchell, Gilbert Mitchell, Sally Lavine, Virginia Thompson, Lou Ann Noel, Carolyn Wysner and Stanley Mitchell Jr. Their shared parentage is not fully established.</p></article>
-<article class="card"><span class="tag lead">Reported half-sibling link</span><h3>Virginia Thompson</h3><p>Reported as Cora Mitchell's half-sister in Cora's obituary. This person should not be merged with other Virginia entries without identity evidence.</p></article>
-</div>
-<h3>Vital, Johnson and connected Louisiana families</h3>
-<div class="grid">
-<article class="card"><span class="tag unverified">Reported family line</span><h3>Rose Marie Johnson Vital</h3><p>Died 21 October 1997, age 73. Reported parents Gabriel Johnson & Anne Anthony Johnson; spouse Otto Vital Sr. Reported children include Otto Jr., John A., Mary, Carolyn, Wanda and Mark Steven Sr.</p></article>
-<article class="card"><span class="tag unverified">Reported family line</span><h3>Troy Nathan Collins</h3><p>Died 1999. Reported parents Joseph Vital Sr. & Virginia Ann Collins; reported grandparents Anthony Vital & Edith Vital, and Joseph Collins Sr. & Ethel Decuir.</p></article>
-<article class="card"><span class="tag unverified">Reported couple</span><h3>Antoinette Vital (1879–1979) & George Willis (1871–1936)</h3><p>Antoinette's reported parents are Joseph Victal & Henrietta George. Preserve the Vital/Victal spelling difference until records are compared.</p></article>
-<article class="card"><span class="tag lead">Related surnames</span><h3>Doucet, Broussard, Pierre, Johnson & Willis</h3><p>These surnames appear in the wider Louisiana family and community research. Each relationship needs to be tied to its own source before it is treated as a direct ancestral link.</p></article>
-</div>
-<div class="note"><strong>Research note:</strong> This section keeps reported family relationships visible while making clear which ones still need original records. A shared surname or place does not, by itself, prove descent.</div>
+<section id="mother" hidden>
+<h2>Mother's Family Tree</h2>
+<ul>
+<li>Alexus Mitchell</li>
+<li>Stanley Joseph Duke Mitchell &amp; Rose Vital Mitchell</li>
+<li>Cora Mitchell <span class="date">(1925–2006)</span></li>
+<li>Josephine Mitchell &amp; Calvin Antoine <span class="date">(2 Jan 1908 – 1 Mar 1976)</span></li>
+<li>Chrystalie Antoine Benoit</li>
+<li>Paul Mitchell; Thomas Mitchell; Gilbert Mitchell; Sally Lavine; Virginia Thompson; Lou Ann Noel; Carolyn Wysner; Stanley Mitchell Jr.</li>
+<li>Rose Marie Johnson Vital <span class="date">(died 21 Oct 1997)</span></li>
+<li>Gabriel Johnson &amp; Anne Anthony Johnson</li>
+<li>Otto Vital Sr.; Otto Vital Jr.; John A. Vital; Mary Vital; Carolyn Vital; Wanda Vital; Mark Steven Vital Sr.</li>
+<li>Troy Nathan Collins <span class="date">(died 1999)</span></li>
+<li>Joseph Vital Sr. &amp; Virginia Ann Collins</li>
+<li>Anthony Vital &amp; Edith Vital; Joseph Collins Sr. &amp; Ethel Decuir</li>
+<li>Antoinette Vital <span class="date">(1879–1979)</span> &amp; George Willis <span class="date">(1871–1936)</span></li>
+<li>Joseph Victal &amp; Henrietta George</li>
+<li>Doucet; Broussard; Pierre; Johnson; Willis</li>
+</ul>
 </section>
 </main>
-<footer><div class="wrap">My Family Tree · Three clear sections · Public edition protects living relatives' privacy.</div></footer>
-</body></html>
+<footer>My Family Tree</footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const sections=[...document.querySelectorAll('main section')];
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ const id=button.dataset.section;
+ sections.forEach(section=>section.hidden=section.id!==id);
+ buttons.forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
