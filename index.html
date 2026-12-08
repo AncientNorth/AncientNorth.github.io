@@ -532,7 +532,7 @@ personFacts.push(
   ["Bolesław III Krzywousty","Piast ruler and military leader.","Social-status/title: Duke of Poland; military ruler; issued succession/governance provisions in his testament.",""]
 );
 
-const factMap = new Map(personFacts);
+const factMap = new Map(personFacts.map(([name,...details])=>[name,details]));
 const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
 const isNameCharacter = character => Boolean(character) && /[\p{L}\p{N}]/u.test(character);
 const hasWholeName = (text,name) => {
