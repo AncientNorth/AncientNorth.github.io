@@ -536,7 +536,7 @@ personFacts.push(
 
 const factMap = new Map(personFacts);
 const factNames = [...factMap.keys()].sort((a,b)=>b.length-a.length);
-const isNameCharacter = character => Boolean(character) && /[\\p{L}\\p{N}]/u.test(character);
+const isNameCharacter = character => Boolean(character) && /[\p{L}\p{N}]/u.test(character);
 const hasWholeName = (text,name) => {
   let start=text.indexOf(name);
   while(start!==-1){
