@@ -168,10 +168,9 @@ footer{text-align:center;padding:18px;color:var(--muted);font:12px Arial,sans-se
 <li>Marcin Kelski &amp; Marianna</li>
 <li>Andrzej Kielski; Stanisław Kielski; Władysław Kielski; Adam Kielski; Marianna Kielska; Józefa Kielska; Kazimiera Kielska; Julianna Kielska; Michalina Kielska; Antoni Kielski; Antonina Kielska</li>
 <li>Zofia Wierzbicka; Jan Strzewiński; Antonina Strzewińska; Marianna Ponk</li>
-<li>Mikołaj Zianiewicz <span class="date">(1805)</span>; Katarzyna Zianiewicz <span class="date">(1809)</span>; Józefa Zianiewicz <span class="date">(1828)</span>; Marcin Zianiewicz <span class="date">(1832)</span>; Stanisław Zianiewicz <span class="date">(1845)</span>; Antonina Zianiewicz <span class="date">(1849)</span></li>
-<li>Marianna Kielska <span class="date">(1835)</span>; Stanisław Kielski <span class="date">(1845)</span>; Antonina Kielska <span class="date">(1849)</span>; Andrzej Kielski <span class="date">(1856)</span>; Antonina Kielska <span class="date">(1860)</span>; Agnieszka Kielska <span class="date">(1863)</span></li>
-<li>Antoni Kielski &amp; Salomea Kielska</li>
-<li>Józefa Kielska <span class="date">(1834)</span>; Aniela Kielska <span class="date">(1841)</span>; Walenty Kielski <span class="date">(1843)</span>; Marianna Kielska <span class="date">(1848)</span>; Julianna Kielska <span class="date">(1850)</span></li>
+<li>Mikołaj Kielski <span class="date">(born 1805)</span>; Katarzyna Kielska <span class="date">(born 1809)</span>; Józefa Kielska <span class="date">(born 1828)</span>; Marcin Kielski <span class="date">(born 1832)</span>; Stanisław Kielski <span class="date">(born 1845)</span>; Antonina Kielska <span class="date">(born 1849)</span> <span class="date">— household 160, Wolbórz population register</span></li>
+<li>Andrzej Kielski <span class="date">(born 1856)</span>; Antonina Kielska <span class="date">(born 1860)</span>; Agnieszka Kielska <span class="date">(born 1863)</span>; Stanisław Kielski <span class="date">(born 1845)</span>; Antonina Kielska <span class="date">(born 1849)</span> <span class="date">— household 171, Wolbórz population register</span></li>
+<li>Antoni Kielski <span class="date">(born 1810)</span>; Salomea Kielska <span class="date">(born 1809; later marked deceased)</span>; Józefa Kielska <span class="date">(born 1834)</span>; Aniela Kielska <span class="date">(born 1841)</span>; Walenty Kielski <span class="date">(born 1843)</span>; Marianna Kielska <span class="date">(born 1848)</span>; Julianna Kielska <span class="date">(born 1850)</span> <span class="date">— household 64, Wolbórz population register</span></li>
 <li>Zygmunt Sońta <span class="date">(baptized 2 May 1755)</span>; Jan Nepomucen Sonciński <span class="date">(baptized 11 May 1755)</span></li>
 <li>Andrzej Sońta; Regina; Andrzej Sonciński; Helena</li>
 <li>Filip Grabowski &amp; Agnieszka Sońta <span class="date">(1756)</span>; Piotr Kowalczyk &amp; Agnieszka Miazga <span class="date">(1755)</span>; Helena Soncińska; Miazga; Kruz; Baran</li>
@@ -234,22 +233,22 @@ buttons.forEach(button=>button.addEventListener('click',()=>{
 
 /* Individual family roles and historical occupations. Unknown means no reliable record has been established yet. */
 const personFacts = [
-  ["Mikołaj Kielski (1805)","Listed in household 160 in the 1841–1869 Wolbórz permanent-population register; exact kinship to other listed residents is not transcribed","Occupation not stated in the indexed entry; household residency is documented. Source: <a href="https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707" target="_blank" rel="noopener">Polish State Archives, unit 48/11/0/6/39</a>"],
-  ["Katarzyna Kielska (1809)","Listed in the same Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented. Source: <a href="https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707" target="_blank" rel="noopener">Polish State Archives, unit 48/11/0/6/39</a>"],
-  ["Józefa Kielska (1828)","Listed in Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Marcin Kielski (1832)","Listed in Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Stanisław Kielski (1845)","Listed in Wolbórz households 160 and 171 in the archive index; whether these entries refer to the same person requires checking the scans","Occupation not stated in the indexed entries; household residency is documented."],
-  ["Antonina Kielska (1849)","Listed in Wolbórz households 160 and 171 in the archive index; whether these entries refer to the same person requires checking the scans","Occupation not stated in the indexed entries; household residency is documented."],
-  ["Andrzej Kielski (1856)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Antonina Kielska (1860)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Agnieszka Kielska (1863)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Antoni Kielski (1810)","Listed in Wolbórz household 64 in the archive index; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Salomea Kielska (1809)","Listed in Wolbórz household 64; archive index marks her as deceased","Occupation not stated in the indexed entry; household residency/death notation is documented."],
-  ["Józefa Kielska (1834)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Aniela Kielska (1841)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Walenty Kielski (1843)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Marianna Kielska (1848)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
-  ["Julianna Kielska (1850)","Listed in Wolbórz household 64; archive index marks her as deceased","Occupation not stated in the indexed entry; household residency/death notation is documented."],
+  ["Mikołaj Kielski (born 1805)","Listed in household 160 in the 1841–1869 Wolbórz permanent-population register; exact kinship to other listed residents is not transcribed","Occupation not stated in the indexed entry; household residency is documented.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707"],
+  ["Katarzyna Kielska (born 1809)","Listed in the same Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented.","https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707"],
+  ["Józefa Kielska (born 1828)","Listed in Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Marcin Kielski (born 1832)","Listed in Wolbórz household 160; exact kinship not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Stanisław Kielski (born 1845)","Listed in Wolbórz households 160 and 171 in the archive index; whether these entries refer to the same person requires checking the scans","Occupation not stated in the indexed entries; household residency is documented."],
+  ["Antonina Kielska (born 1849)","Listed in Wolbórz households 160 and 171 in the archive index; whether these entries refer to the same person requires checking the scans","Occupation not stated in the indexed entries; household residency is documented."],
+  ["Andrzej Kielski (born 1856)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Antonina Kielska (born 1860)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Agnieszka Kielska (born 1863)","Listed in Wolbórz household 171; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Antoni Kielski (born 1810)","Listed in Wolbórz household 64 in the archive index; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Salomea Kielska (born 1809)","Listed in Wolbórz household 64; archive index marks her as deceased","Occupation not stated in the indexed entry; household residency/death notation is documented."],
+  ["Józefa Kielska (born 1834)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Aniela Kielska (born 1841)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Walenty Kielski (born 1843)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Marianna Kielska (born 1848)","Listed in Wolbórz household 64; exact kinship to other listed residents not independently established","Occupation not stated in the indexed entry; household residency is documented."],
+  ["Julianna Kielska (born 1850)","Listed in Wolbórz household 64; archive index marks her as deceased","Occupation not stated in the indexed entry; household residency/death notation is documented."],
   ["Me","Self / starting person in this tree","Not applicable"],
   ["Alexus Mitchell","Mother","Not yet documented"],
   ["Kazimierz Kiełski","Father","Not yet documented"],
@@ -343,7 +342,7 @@ document.querySelectorAll('main li').forEach(li=>{
   panel.className='person-details';
   if(found.length){
     found.forEach(name=>{
-      const [role,status]=factMap.get(name);
+      const [role,status,sourceUrl]=factMap.get(name);
       const item=document.createElement('div');
       item.className='person-detail';
       const strong=document.createElement('strong');
@@ -351,12 +350,11 @@ document.querySelectorAll('main li').forEach(li=>{
       const roleLine=document.createElement('span');
       roleLine.textContent='Family role: '+role;
       const workLine=document.createElement('span');
-      workLine.textContent='Occupation / social status: '+status.replace(/<[^>]*>/g,'');
+      workLine.textContent='Occupation / social status: '+status;
       item.append(strong,roleLine,workLine);
-      const sourceMatch=status.match(/Source: <a href="([^"]+)"[^>]*>(.*?)<\\/a>/);
-      if(sourceMatch){
+      if(sourceUrl){
         const source=document.createElement('a');
-        source.href=sourceMatch[1]; source.target='_blank'; source.rel='noopener';
+        source.href=sourceUrl; source.target='_blank'; source.rel='noopener';
         source.textContent='Open archival source';
         source.style.display='inline-block'; source.style.marginTop='3px'; source.style.color='#314e5b';
         item.append(source);
