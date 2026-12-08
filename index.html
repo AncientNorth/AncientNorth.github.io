@@ -272,7 +272,7 @@ const personFacts = [
   ["Mrs. Adele","Cora Mitchell’s long-term household/employer connection; identity provisionally matched to Adele B. Ransonet (1886–1988), not proven","Occupation not documented in the records reviewed."],
   ["Adele B. Ransonet","Possible identification of the Mrs. Adele with whom Cora lived/worked for 54 years; provisional, based on matching name and 1988 death year","Occupation not yet documented."],
   ["Leonard Ransonet","Cora’s obituary names Mr. and Mrs. Leonard Ransonet among the Loreauville families she helped; several local men share this name, so identity is unresolved","Occupation/social status not yet established for the specific person."],
-  ["Genevieve “Jennie” Gonsoulin Ransonet","Cora helped care for her family until Jennie’s death; community/household connection, not a demonstrated blood relationship","Registered nurse: surgical and staff nurse for 20 years at regional hospitals; then public-health nurse for 22 years at the Iberia Parish Health Unit. Received a local Outstanding Citizen Award. Source: <a href="https://www.genlookups.com/la/webbbs_config.pl/noframes/read/471" target="_blank" rel="noopener">1998 obituary</a>.","https://www.genlookups.com/la/webbbs_config.pl/noframes/read/471"],
+  ["Genevieve “Jennie” Gonsoulin Ransonet","Cora helped care for her family until Jennie’s death; community/household connection, not a demonstrated blood relationship","Registered nurse: surgical and staff nurse for 20 years at regional hospitals; then public-health nurse for 22 years at the Iberia Parish Health Unit. Received a local Outstanding Citizen Award.","https://www.genlookups.com/la/webbbs_config.pl/noframes/read/471"],
   ["Joseph Husville Gonsoulin","Reported father of Genevieve “Jennie” Gonsoulin Ransonet; connected through Cora’s caregiving relationship","Occupation not yet documented."],
   ["Carrie Emelie Brown","Reported mother of Genevieve “Jennie” Gonsoulin Ransonet; connected through Cora’s caregiving relationship","Occupation not yet documented."],
   ["Julius Antoine Ransonet","Reported husband of Genevieve “Jennie” Gonsoulin Ransonet; connected through Cora’s caregiving relationship","Occupation not yet documented."],
@@ -381,10 +381,10 @@ document.querySelectorAll('main li').forEach(li=>{
       const workLine=document.createElement('span');
       workLine.textContent='Occupation / social status: '+status;
       item.append(strong,roleLine,workLine);
-      if(sourceUrl){
+      if(sourceUrl || role.includes("Listed in Wolbórz")){
         const source=document.createElement('a');
-        source.href=sourceUrl; source.target='_blank'; source.rel='noopener';
-        source.textContent='Open archival source';
+        source.href=sourceUrl || "https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707"; source.target='_blank'; source.rel='noopener';
+        source.textContent=role.includes("Listed in Wolbórz") ? "Open Polish State Archives record" : "Open source";
         source.style.display='inline-block'; source.style.marginTop='3px'; source.style.color='#314e5b';
         item.append(source);
       }
