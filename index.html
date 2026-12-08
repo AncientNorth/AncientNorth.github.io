@@ -558,21 +558,27 @@ document.querySelectorAll('main li').forEach(li=>{
   panel.className='person-details';
   if(found.length){
     found.forEach(name=>{
-      const [role,status,sourceUrl]=factMap.get(name);
+      const [personName,role,status,sourceUrl]=factMap.get(name);
       const item=document.createElement('div');
       item.className='person-detail';
       const strong=document.createElement('strong');
-      strong.textContent=name;
+      strong.textContent=personName || name;
       const roleLine=document.createElement('span');
-      roleLine.textContent='Family role: '+role;
+      roleLine.textContent='Family role / record context: '+(role || 'Not stated in the available notes.');
       const workLine=document.createElement('span');
-      workLine.textContent='Occupation / social status: '+status;
+      workLine.textContent='Occupation / social status: '+(status || 'Not yet documented.');
       item.append(strong,roleLine,workLine);
-      if(sourceUrl || role.includes("Listed in Wolbórz") || role.includes("Recorded in Wolbórz")){
+      // Only show a source link when the data contains a real absolute URL.
+      // Never manufacture a generic archive link for an individual.
+      if(typeof sourceUrl==='string' && /^https?:\\/\\//i.test(sourceUrl)){
         const source=document.createElement('a');
-        source.href=sourceUrl || "https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/10018707"; source.target='_blank'; source.rel='noopener';
-        source.textContent=role.includes("Listed in Wolbórz") ? "Open Polish State Archives record" : "Open source";
-        source.style.display='inline-block'; source.style.marginTop='3px'; source.style.color='#314e5b';
+        source.href=sourceUrl;
+        source.target='_blank';
+        source.rel='noopener noreferrer';
+        source.textContent='View source record';
+        source.style.display='inline-block';
+        source.style.marginTop='3px';
+        source.style.color='#314e5b';
         item.append(source);
       }
       panel.append(item);
