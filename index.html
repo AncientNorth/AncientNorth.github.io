@@ -570,7 +570,7 @@ document.querySelectorAll('main li').forEach(li=>{
       item.append(strong,roleLine,workLine);
       // Only show a source link when the data contains a real absolute URL.
       // Never manufacture a generic archive link for an individual.
-      if(typeof sourceUrl==='string' && /^https?:\\/\\//i.test(sourceUrl)){
+      if(typeof sourceUrl==='string' && (sourceUrl.startsWith('https://') || sourceUrl.startsWith('http://'))){
         const source=document.createElement('a');
         source.href=sourceUrl;
         source.target='_blank';
